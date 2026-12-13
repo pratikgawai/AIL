@@ -1,0 +1,40 @@
+N = 8
+board = [[0]*N for _ in range(N)]
+
+def is_safe(row, col):
+    for i in range(row):
+        if board[i][col]:
+            return False
+
+    for i, j in [( -1, -1), (-1, 1)]:
+        r, c = row+i, col+j
+        while r >= 0 and 0 <= c < N:
+            if board[r][c]:
+                return False
+            r, c = r+i, c+j
+
+    return True
+
+
+def solve(row):
+    if row == N:
+        return True
+
+    for col in range(N):
+        if is_safe(row, col):
+            board[row][col] = 1
+
+            if solve(row+1):
+                return True
+
+            board[row][col] = 0
+
+    return False
+
+
+if solve(0):
+    print("Solution:")
+    for row in board:
+        print(row)
+else:
+    print("No solution exists")

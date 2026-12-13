@@ -1,0 +1,19 @@
+def recommend(genre, mood):
+    if genre == "action" and mood == "excited":
+        return "RRR"
+    elif genre == "comedy" and mood == "happy":
+        return "Hera Pheri"
+    elif genre == "romance" and mood == "sad":
+        return "Sita Ramam"
+    elif genre == "horror" and mood == "scared":
+        return "Tumbbad"
+    elif genre == "mystery" and mood == "curious":
+        return "Drishyam"
+    else:
+        return "No recommendation found"
+
+
+genre = input("Enter genre: ").lower()
+mood = input("Enter mood: ").lower()
+
+print("Recommended Movie:", recommend(genre, mood))

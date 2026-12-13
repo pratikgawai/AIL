@@ -1,0 +1,22 @@
+def goal_stack(initial, goal):
+    stack = goal.copy()
+    actions = []
+
+    while stack:
+        block = stack.pop()
+
+        if block not in initial:
+            initial.append(block)
+            actions.append("Place " + block)
+
+    print("Actions:")
+    for a in actions:
+        print(a)
+
+    print("Final Configuration:", initial)
+
+
+initial = ['A', 'B']
+goal = ['A', 'B', 'C']
+
+goal_stack(initial, goal)

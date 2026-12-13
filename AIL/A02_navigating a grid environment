@@ -1,0 +1,53 @@
+class ModelBasedAgent:
+    def __init__(self, grid, start, goal):
+        self.grid = grid
+        self.position = start
+        self.goal = goal
+        self.visited = set()
+        self.path = [start]
+        self.known_obstacles = set()
+
+    def navigate(self):
+        while self.position != self.goal:
+            self.visited.add(self.position)
+            r, c = self.position
+
+            neighbors = [(r+dr, c+dc) for dr, dc in
+                         [(-1,0), (1,0), (0,-1), (0,1)]
+                         if 0 <= r+dr < len(self.grid)
+                         and 0 <= c+dc < len(self.grid[0])]
+
+            for p in neighbors:
+                if self.grid[p[0]][p[1]] == 1:
+                    self.known_obstacles.add(p)
+
+            neighbors = [p for p in neighbors
+                         if self.grid[p[0]][p[1]] == 0
+                         and p not in self.visited]
+
+            if not neighbors:
+                print("No valid path!")
+                return
+
+            self.position = min(
+                neighbors,
+                key=lambda p: abs(p[0]-self.goal[0]) +
+                              abs(p[1]-self.goal[1])
+            )
+
+            self.path.append(self.position)
+            print("Moving to:", self.position)
+
+        print("Goal reached!")
+        print("Path:", self.path)
+
+
+grid = [
+    [0, 0, 0, 1],
+    [0, 1, 0, 0],
+    [0, 1, 0, 0],
+    [0, 0, 0, 0]
+]
+
+agent = ModelBasedAgent(grid, (0, 0), (3, 3))
+agent.navigate()

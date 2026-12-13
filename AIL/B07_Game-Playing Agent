@@ -1,0 +1,50 @@
+
+def minimax(board, is_max):
+    if "X" in winner(board):
+        return -1
+    if "O" in winner(board):
+        return 1
+    if not any(x == " " for x in board):
+        return 0
+
+    best = float('-inf') if is_max else float('inf')
+
+    for i in range(9):
+        if board[i] == " ":
+            board[i] = "O" if is_max else "X"
+            score = minimax(board, not is_max)
+            board[i] = " "
+            best = max(best, score) if is_max else min(best, score)
+
+    return best
+
+
+def winner(b):
+    for a, c, d in [(0,1,2),(3,4,5),(6,7,8),
+                    (0,3,6),(1,4,7),(2,5,8),
+                    (0,4,8),(2,4,6)]:
+        if b[a] == b[c] == b[d] != " ":
+            return b[a]
+    return ""
+
+
+def best_move(board):
+    best_score = float('-inf')
+    move = -1
+
+    for i in range(9):
+        if board[i] == " ":
+            board[i] = "O"
+            score = minimax(board, False)
+            board[i] = " "
+
+            if score > best_score:
+                best_score, move = score, i
+
+    return move
+
+
+board = [" "] * 9
+move = best_move(board)
+
+print("Best move for AI:", move)

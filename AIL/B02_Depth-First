@@ -1,0 +1,50 @@
+def dfs(cap_a, cap_b, goal):
+    stack = [(0, 0)]
+    visited = set()
+    parent = {(0, 0): None}
+
+    while stack:
+        state = stack.pop()
+
+        if state in visited:
+            continue
+        visited.add(state)
+
+        a, b = state
+
+        if a == goal or b == goal:
+            path = []
+            while state is not None:
+                path.append(state)
+                state = parent[state]
+            return path[::-1]
+
+        amount = min(a, cap_b-b)
+        pour_ab = (a-amount, b+amount)
+
+        amount = min(b, cap_a-a)
+        pour_ba = (a+amount, b-amount)
+
+        next_states = [
+            (cap_a,b), (a,cap_b), (0,b), (a,0),
+            pour_ab, pour_ba
+        ]
+
+        for s in next_states:
+            if s not in visited and s not in parent:
+                parent[s] = (a,b)
+                stack.append(s)
+
+    return None
+
+
+cap_a, cap_b, goal = 4, 3, 2
+
+solution = dfs(cap_a, cap_b, goal)
+
+if solution:
+    print("Solution Path:")
+    for state in solution:
+        print(state)
+else:
+    print("No solution found")

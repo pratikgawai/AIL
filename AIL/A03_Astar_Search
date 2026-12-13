@@ -1,0 +1,58 @@
+import heapq
+
+def h(s, goal):
+    return sum(abs(s.index(n)//3 - goal.index(n)//3) +
+               abs(s.index(n)%3 - goal.index(n)%3)
+               for n in range(1, 9))
+
+def neighbors(s):
+    z = s.index(0)
+    r, c = z//3, z%3
+    result = []
+
+    for dr, dc, move in [(-1,0,"UP"), (1,0,"DOWN"),
+                         (0,-1,"LEFT"), (0,1,"RIGHT")]:
+        nr, nc = r+dr, c+dc
+        if 0 <= nr < 3 and 0 <= nc < 3:
+            nz = nr*3 + nc
+            t = list(s)
+            t[z], t[nz] = t[nz], t[z]
+            result.append((tuple(t), move))
+    return result
+
+def show(s):
+    for i in range(0, 9, 3):
+        print(s[i:i+3])
+    print()
+
+def a_star(start, goal):
+    pq = [(h(start, goal), 0, start, [])]
+    visited = set()
+
+    while pq:
+        f, g, s, path = heapq.heappop(pq)
+
+        if s in visited:
+            continue
+        visited.add(s)
+
+        if s == goal:
+            print("Solution found! Moves:", len(path))
+            show(start)
+            for move, state in path:
+                print("Move:", move)
+                show(state)
+            return
+
+        for ns, move in neighbors(s):
+            if ns not in visited:
+                ng = g + 1
+                heapq.heappush(pq, (ng+h(ns, goal), ng, ns,
+                                    path+[(move, ns)]))
+
+    print("No solution found.")
+
+start = (1,2,3, 4,0,6, 7,5,8)
+goal  = (1,2,3, 4,5,6, 7,8,0)
+
+a_star(start, goal)

@@ -1,0 +1,41 @@
+import random
+
+dist = [
+    [0, 10, 15, 20],
+    [10, 0, 35, 25],
+    [15, 35, 0, 30],
+    [20, 25, 30, 0]
+]
+
+def cost(path):
+    return sum(dist[path[i]][path[i+1]] for i in range(len(path)-1)) + dist[path[-1]][path[0]]
+
+def beam_search(k):
+    cities = list(range(len(dist)))
+    beam = [random.sample(cities, len(cities)) for _ in range(k)]
+
+    while True:
+        new = []
+
+        for path in beam:
+            for i in range(1, len(path)-1):
+                for j in range(i+1, len(path)):
+                    p = path.copy()
+                    p[i], p[j] = p[j], p[i]
+                    new.append(p)
+
+        new = sorted(new, key=cost)[:k]
+
+        if not new or min(map(cost, new)) >= min(map(cost, beam)):
+            break
+
+        beam = new
+
+    best = min(beam, key=cost)
+    return best + [best[0]], cost(best)
+
+
+path, distance = beam_search(3)
+
+print("Best Path:", path)
+print("Minimum Distance:", distance)

@@ -1,0 +1,29 @@
+rules = {
+    "Flu": ["fever", "cough", "body_pain"],
+    "Cold": ["cough", "sneezing", "runny_nose"],
+    "Malaria": ["fever", "chills", "sweating"]
+}
+
+def forward_chaining(symptoms):
+    for disease, required in rules.items():
+        if all(s in symptoms for s in required):
+            return disease
+    return "No diagnosis found"
+
+def backward_chaining(goal, symptoms):
+    return all(s in symptoms for s in rules.get(goal, []))
+
+
+symptoms = input("Enter symptoms (comma separated): ").lower().split(",")
+symptoms = [s.strip() for s in symptoms]
+
+print("\nForward Chaining:", forward_chaining(symptoms))
+
+disease = input("\nEnter disease to check: ").capitalize()
+if disease in rules:
+    if backward_chaining(disease, symptoms):
+        print("Backward Chaining: Disease matches symptoms")
+    else:
+        print("Backward Chaining: Disease not confirmed")
+else:
+    print("Disease not found in knowledge base")
